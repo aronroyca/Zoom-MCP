@@ -1,0 +1,24 @@
+[project]
+name = "zoom-mcp"
+version = "0.1.0"
+description = "Intelligent Zoom MCP server — meeting intelligence, transcripts, and cross-meeting search"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.9.0",
+    "httpx>=0.27.0",
+    "cryptography>=42.0.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn>=0.32.0",
+    "starlette>=0.41.0",
+]
+
+[project.scripts]
+zoom-mcp = "zoom_mcp.server:main"
+zoom-mcp-auth = "zoom_mcp.auth_cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zoom_mcp"]
